@@ -2,23 +2,87 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rocket Drinks — v2</title>
-<style>body{margin:0;background:#0d0d0d;display:flex;align-items:center;justify-content:center;min-height:100vh;}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rocket Drinks — Bar de drinks para eventos</title>
+<link rel="icon" href="assets/logo/favicon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/logo/rocket-logo-copper.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/photos/bar-enjoy-the-moment.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/logo/rocket-logo-white.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/Jost-latin.woff2" crossorigin>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script>if(location.hash==='#_adm')location.replace('rkd-29adfadd.html?v='+Date.now());</script>
+<script src="site/data.js"></script>
+<style>
+html,body{margin:0;background:#071b1a}
+::selection{background:var(--accent);color:var(--bg-dark)}
+.px-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.rd-hoverzoom:hover .px-img{transform:scale(1.06)}
+.hm-hero{position:relative;height:100vh;min-height:620px;max-height:1080px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hm-hero__slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--ease-in-out)}
+.hm-hero__slide.is-on{opacity:1}
+.hm-hero__img{position:absolute;inset:0;background-size:cover;background-position:center;animation:rd-kenburns 9s var(--ease-out) both}
+.hm-hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,27,26,.6) 0%,rgba(7,27,26,.3) 38%,rgba(7,27,26,.4) 80%,rgba(16,43,42,.95) 100%)}
+.hm-hero__content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center;padding:0 20px}
+.hm-hero__count{position:absolute;left:var(--gutter);bottom:44px;z-index:2;display:flex;align-items:center;gap:14px;font-size:12px}
+.hm-hero__track{width:80px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.hm-hero__track span{position:absolute;inset:0;background:var(--text);transform-origin:left;animation:hm-prog 6.5s linear both}
+.hm-hero__scroll{position:absolute;left:50%;bottom:0;width:1px;height:90px;background:var(--line);overflow:hidden;z-index:2}
+.hm-hero__scroll span{position:absolute;left:0;top:0;width:1px;height:30px;background:var(--text);animation:hm-scroll 2.2s var(--ease-in-out) infinite}
+@keyframes hm-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hm-scroll{from{transform:translateY(-30px)}to{transform:translateY(90px)}}
+.hm-about{position:relative}
+.hm-about__card{position:relative;z-index:1;width:66%;margin:0 auto;background:var(--bg-dark);padding:110px 40px 120px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
+.hm-about__ph{position:absolute;z-index:2;width:28.6%}
+.hm-about__ph--l{left:0;top:100px}
+.hm-about__ph--r{right:0;top:135px}
+.hm-about__mark{width:64px;height:64px;animation:rd-float 7s var(--ease-in-out) infinite}
+.hm-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px}
+.hm-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.hm-split{display:grid;grid-template-columns:55% minmax(0,1fr);gap:72px;align-items:center}
+.hm-specials{display:grid;grid-template-columns:1.45fr 1fr .8fr;gap:28px;align-items:start}
+.hm-specials>:first-child{align-self:center;padding-right:28px}
+.hm-exp{position:relative;padding:110px 0 140px;overflow:hidden}
+.hm-exp__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:88px;align-items:start}
+.hm-exp__right{width:80%;justify-self:end}
+.hm-exp__art{position:absolute;left:0;top:52%;width:min(420px,30vw);opacity:.55;pointer-events:none;animation:rd-float 9s var(--ease-in-out) infinite}
+.hm-faq{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+.hm-contact{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.hm-contact h3{margin-bottom:10px}
+.hm-contact p{margin:4px 0 0}
+.hm-full{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.hm-full__bg{position:absolute;inset:0;background-size:cover;background-position:center;animation:rd-kenburns 12s var(--ease-out) both}
+.hm-full__in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:32px;padding:120px 20px}
+.fx-dot{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:200}
+.fx-ring{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;pointer-events:none;z-index:200}
+.fx-ring span{display:block;width:100%;height:100%;border:1px solid rgba(139,174,126,.6);border-radius:50%;transition:transform .5s var(--ease-out),background-color .4s}
+.fx-ring.is-hot span{transform:scale(1.8);background:rgba(139,174,126,.12)}
+.fx-preloader{position:fixed;inset:0;z-index:300;background:var(--bg-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;clip-path:inset(0 0 0 0);transition:clip-path .8s var(--ease-in-out)}
+.fx-preloader.is-out{clip-path:inset(0 0 100% 0)}
+.fx-preloader img{width:150px;height:150px;animation:fx-pop 1.2s var(--ease-out) both}
+.fx-preloader__bar{width:140px;height:1px;background:var(--line);overflow:hidden}
+.fx-preloader__bar span{display:block;height:100%;background:var(--rd-copper-500);transform-origin:left;animation:hm-prog 1.4s var(--ease-in-out) both}
+@keyframes fx-pop{from{opacity:0;transform:scale(.8) rotate(-20deg)}to{opacity:1;transform:none}}
+.fx-wipe{position:fixed;inset:0;z-index:150;background:var(--accent);pointer-events:none;transform:scaleY(0);transform-origin:bottom}
+.fx-wipe.is-in{transform:scaleY(1);transform-origin:bottom;transition:transform .65s var(--ease-in-out)}
+.fx-wipe.is-out{transform:scaleY(0);transform-origin:top;transition:transform .7s var(--ease-in-out)}
+main{animation:rd-fade .8s var(--ease-out) both}
+@media (max-width:900px){
+.hm-grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.hm-grid3,.hm-split,.hm-faq,.hm-exp__grid,.hm-specials{grid-template-columns:minmax(0,1fr);gap:40px}
+html,body{overflow-x:clip}
+.hm-about__ph{display:none}
+.hm-about__card{width:100%;padding:80px 20px}
+.hm-exp__right{width:100%}
+.fx-dot,.fx-ring{display:none}
+}
+</style>
 </head>
-<body>
-<script>
-(async function(){
-  try{
-    if(!localStorage.getItem('rocketDrinksConfig')){
-      const r=await fetch('rocket-config.json?t='+Date.now(),{cache:'no-store'});
-      if(r.ok){const cfg=await r.text();localStorage.setItem('rocketDrinksConfig',cfg);}
-    }
-  }catch(e){}
-  var _h=location.hash;
-  if(_h==='#_adm'){window.location.replace('rkd-29adfadd.html?v='+Date.now());}
-  else{window.location.replace('/orcamentos'+(_h||''));}
-})();
-</script>
+<body class="rd-root">
+
+<div id="root"></div>
+<!-- Código do site já pronto. Depois de editar .kit.js ou .src.js: node tools/build.cjs -->
+<script src="site/app.bundle.js"></script>
 </body>
 </html>

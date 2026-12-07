@@ -1,0 +1,33 @@
+/* Type scale from the model site (design-tokens.css / GUIA). */
+:root{
+  --font-sans:'Jost',sans-serif;
+  --font-script:'Style Script',cursive;
+  --fw-regular:400; /* @kind font */
+  --fw-medium:500; /* @kind font */
+  --fw-semibold:600; /* @kind font */
+  --fs-hero:120px;
+  --lh-hero:1; /* @kind font */
+  --fs-h1:64px; /* inner page banner title */
+  --lh-h1:1.05; /* @kind font */
+  --fs-h2:50px;
+  --lh-h2:50px; /* @kind font */
+  --fs-h3:30px;
+  --lh-h3:33px; /* @kind font */
+  --fs-h4:22px;
+  --lh-h4:28px; /* @kind font */
+  --fs-quote:28px;
+  --lh-quote:40px; /* @kind font */
+  --fs-marquee:64px;
+  --fs-body:16px;
+  --lh-body:26px; /* @kind font */
+  --fs-small:14px;
+  --lh-small:22px; /* @kind font */
+  --fs-meta:13px;
+  --lh-meta:20px; /* @kind font */
+  --fs-nav:14px;
+  --ls-nav:1.4px; /* @kind font */
+  --fs-btn:15px;
+  --ls-btn:0.5px; /* @kind font */
+  --text-transform-heading:capitalize; /* @kind other */
+  --text-transform-ui:uppercase; /* @kind other */
+}

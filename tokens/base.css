@@ -1,0 +1,18 @@
+/* Base element defaults — opt-in via .rd-root (or apply to body). */
+.rd-root{background:var(--bg);color:var(--text);font:var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-sans);-webkit-font-smoothing:antialiased}
+.rd-root *,.rd-root *::before,.rd-root *::after{box-sizing:border-box}
+.rd-root img{display:block;max-width:100%}
+.rd-root a{color:inherit;text-decoration:none}
+.rd-root a:hover{color:var(--accent)}
+.rd-container{width:100%;max-width:calc(var(--container) + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
+.rd-h1{font:var(--fw-regular) var(--fs-h1)/var(--lh-h1) var(--font-sans);text-transform:capitalize;margin:0}
+.rd-h2{font:var(--fw-regular) var(--fs-h2)/var(--lh-h2) var(--font-sans);text-transform:capitalize;margin:0;text-wrap:balance}
+.rd-h3{font:var(--fw-regular) var(--fs-h3)/var(--lh-h3) var(--font-sans);text-transform:capitalize;margin:0}
+.rd-h4{font:var(--fw-regular) var(--fs-h4)/var(--lh-h4) var(--font-sans);text-transform:capitalize;margin:0}
+.rd-body{font:var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-sans);margin:0;text-wrap:pretty}
+.rd-small{font:var(--fw-regular) var(--fs-small)/var(--lh-small) var(--font-sans);margin:0}
+.rd-meta{font:var(--fw-regular) var(--fs-meta)/var(--lh-meta) var(--font-sans);text-transform:capitalize;margin:0}
+.rd-ui{font:var(--fw-medium) var(--fs-nav)/1 var(--font-sans);letter-spacing:var(--ls-nav);text-transform:uppercase}
+.rd-script{font-family:var(--font-script);font-weight:400}
+.rd-band{background:var(--bg-dark)}
+.rd-section{padding:var(--section-gap) 0}

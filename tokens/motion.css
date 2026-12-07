@@ -1,0 +1,22 @@
+/* Motion: slow, smooth ease-outs. Reveal-on-scroll, ken-burns hero, endless marquee. */
+:root{
+  --ease-out:cubic-bezier(.16,1,.3,1); /* @kind other */
+  --ease-in-out:cubic-bezier(.65,0,.35,1); /* @kind other */
+  --ease-soft:cubic-bezier(.25,.46,.45,.94); /* @kind other */
+  --dur-fast:200ms; /* @kind other */
+  --dur-base:400ms; /* @kind other */
+  --dur-slow:800ms; /* @kind other */
+  --dur-reveal:1100ms; /* @kind other */
+  --dur-kenburns:9000ms; /* @kind other */
+  --dur-marquee:40s; /* @kind other */
+  --reveal-distance:40px; /* @kind spacing */
+}
+@keyframes rd-marquee-left{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes rd-marquee-right{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes rd-kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes rd-fade{from{opacity:0}to{opacity:1}}
+@keyframes rd-fade-up{from{opacity:0;transform:translate3d(0,var(--reveal-distance),0)}to{opacity:1;transform:none}}
+@keyframes rd-float{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-14px,0) rotate(-2deg)}}
+@keyframes rd-spin-slow{to{transform:rotate(360deg)}}
+@keyframes rd-draw{from{stroke-dashoffset:var(--len,1000)}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){:root{--dur-reveal:1ms; /* @kind other */--dur-slow:1ms; /* @kind other */--dur-kenburns:1ms; /* @kind other */}}

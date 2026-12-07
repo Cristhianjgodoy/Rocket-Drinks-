@@ -1,0 +1,67 @@
+/* Rocket Drinks — colour tokens. Base palette comes from the Froza model site
+   (design-tokens.css in "Rocket Drinks - Claude Design"); copper is sampled from the
+   Rocket Drinks foil logo; gold is sampled from the live orçamento (quote) site. */
+:root{
+  /* Base — greens (model site) */
+  --rd-green-950:#071B1A;
+  --rd-green-900:#092221; /* bg-dark: dark bands, cards, footer */
+  --rd-green-850:#0C2625;
+  --rd-green-800:#102B2A; /* bg: site background */
+  --rd-green-700:#163634;
+  --rd-green-600:#1D3A38;
+  --rd-green-500:#2C4A47;
+  --rd-sage-400:#8BAE7E;  /* accent: sticky header, highlights */
+  --rd-sage-300:#A6C29B;
+  --rd-sage-200:#C9DBC2;
+
+  /* Base — brand metals */
+  --rd-copper-300:#D9A27B;
+  --rd-copper-500:#A77351; /* logo average */
+  --rd-copper-700:#7A4E33;
+  --rd-gold-500:#C9A84C;   /* orçamento site primary button */
+
+  /* Base — neutrals */
+  --rd-white:#FFFFFF;
+  --rd-gray-100:#E5E5E5;
+  --rd-gray-400:#A9B4B2; /* marquee words */
+  --rd-ink:#222222;
+  --rd-black:#000000;
+
+  /* Alpha */
+  --rd-white-75:rgba(255,255,255,.75);
+  --rd-white-50:rgba(255,255,255,.5);
+  --rd-white-15:rgba(255,255,255,.15);
+  --rd-white-08:rgba(255,255,255,.08);
+  --rd-scrim-40:rgba(7,27,26,.4);
+  --rd-scrim-70:rgba(7,27,26,.7);
+
+  /* Semantic aliases (same names as the model's design-tokens.css) */
+  --bg:var(--rd-green-800);
+  --bg-dark:var(--rd-green-900);
+  --accent:var(--rd-sage-400);
+  --text:var(--rd-white);
+  --text-muted:var(--rd-white-75);
+  --line:var(--rd-white-15);
+
+  /* Semantic — surfaces */
+  --surface-page:var(--rd-green-800);
+  --surface-band:var(--rd-green-900);
+  --surface-card:var(--rd-green-900);
+  --surface-header-sticky:var(--rd-sage-400);
+  --surface-overlay:var(--rd-scrim-70);
+
+  /* Semantic — text */
+  --text-heading:var(--rd-white);
+  --text-body:var(--rd-white);
+  --text-subtle:var(--rd-white-75);
+  --text-marquee:var(--rd-gray-400);
+  --text-accent:var(--rd-sage-400);
+  --text-on-accent:var(--rd-green-900);
+  --text-brand:var(--rd-copper-500);
+
+  /* Semantic — borders */
+  --border-button:var(--rd-white);
+  --border-divider:var(--rd-white-15);
+  --border-card:var(--rd-green-600);
+  --border-dotted:1px dotted var(--rd-white-15);
+}
