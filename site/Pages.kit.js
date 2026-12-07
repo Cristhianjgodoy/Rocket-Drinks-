@@ -1,4 +1,4 @@
-/* Inner pages: Sobre, Equipe, Galeria, Pacotes, Perguntas, Contato, Em breve, 404. */
+/* Inner pages: Sobre, Galeria, Pacotes, Perguntas, Contato, Em breve. */
 const DSP = () => window.RocketDrinksDesignSystem_3dd082;
 const BANNER = window.RD.P + 'aperol-bar.jpg';
 
@@ -23,17 +23,6 @@ function SobrePage({ go }) {
   );
 }
 
-function EquipePage({ go }) {
-  const { TeamCard, Reveal } = DSP();
-  return (
-    <Inner title="Nossa equipe" crumb="Equipe" image={window.RD.P + 'bartenders.jpg'} go={go}>
-      <section className="rd-section"><div className="rd-container hm-grid4" style={{ rowGap: 56 }}>
-        {window.RD.team.map((t, k) => <Reveal key={k} delay={(k % 4) * 120}><TeamCard {...t} /></Reveal>)}
-      </div></section>
-    </Inner>
-  );
-}
-
 function GaleriaPage({ go }) {
   const { GalleryGrid } = DSP();
   return (
@@ -45,14 +34,39 @@ function GaleriaPage({ go }) {
   );
 }
 
+function plansFromConfig(cfg) {
+  const p = cfg && cfg.planos;
+  if (!p) return null;
+  const list = ['bronze', 'silver', 'gold'].filter((k) => p[k] && p[k].nome).map((k) => ({
+    name: p[k].nome, description: p[k].desc, price: 'Sob consulta',
+    features: p[k].features || [], featured: k === 'silver'
+  }));
+  return list.length ? list : null;
+}
+
 function PacotesPage({ go }) {
   const { SectionHeading, PricingCard, Reveal } = DSP();
+  const [plans, setPlans] = React.useState(window.RD.plans);
+  React.useEffect(() => {
+    let alive = true;
+    const urls = window.RD.plansUrl || [];
+    (async () => {
+      for (const u of urls) {
+        try {
+          const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' });
+          const list = r.ok ? plansFromConfig(await r.json()) : null;
+          if (list) { if (alive) setPlans(list); return; }
+        } catch (e) { /* tenta o próximo */ }
+      }
+    })();
+    return () => { alive = false; };
+  }, []);
   return (
     <Inner title="Pacotes" image={window.RD.P + 'aperol-station.jpg'} go={go}>
       <section className="rd-section"><div className="rd-container">
         <SectionHeading title="Escolha seu bar">Todos os pacotes incluem estrutura, insumos e equipe. O valor final depende do número de convidados e da duração do evento.</SectionHeading>
         <div className="hm-grid3" style={{ marginTop: 60, gap: 24 }}>
-          {window.RD.plans.map((p, k) => <Reveal key={k} delay={k * 130}><PricingCard {...p} ctaHref={window.RD.orcamentoUrl} /></Reveal>)}
+          {plans.map((p, k) => <Reveal key={k} delay={k * 130}><PricingCard {...p} ctaHref={window.RD.orcamentoUrl} /></Reveal>)}
         </div>
       </div></section>
     </Inner>
@@ -119,15 +133,4 @@ function EmBrevePage({ go }) {
   );
 }
 
-function NotFoundPage({ go }) {
-  const { Button, Reveal } = DSP();
-  return (
-    <FullScreen image={window.RD.P + 'champagne-tower.jpg'} label="404">
-      <Reveal effect="zoom"><div style={{ font: '400 200px/1 var(--font-sans)', letterSpacing: '-0.02em' }}>404</div></Reveal>
-      <Reveal delay={200}><h2 className="rd-h2">Ops! Essa página saiu pra dançar</h2></Reveal>
-      <Reveal delay={350}><Button href="#home" onClick={(e) => { e.preventDefault(); go('#home'); }}>Voltar ao início</Button></Reveal>
-    </FullScreen>
-  );
-}
-
-Object.assign(window, { SobrePage, EquipePage, GaleriaPage, PacotesPage, FaqPage, ContatoPage, EmBrevePage, NotFoundPage });
+Object.assign(window, { SobrePage, GaleriaPage, PacotesPage, FaqPage, ContatoPage, EmBrevePage });

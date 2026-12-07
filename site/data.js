@@ -11,9 +11,9 @@
     nav: [
       { label: 'Início', href: '#home' },
       { label: 'Páginas', href: '#', children: [
-        { label: 'Equipe', href: '#equipe' }, { label: 'Galeria', href: '#galeria' },
+        { label: 'Galeria', href: '#galeria' },
         { label: 'Pacotes', href: '#pacotes' }, { label: 'Perguntas', href: '#faq' },
-        { label: 'Em breve', href: '#em-breve' }, { label: 'Página 404', href: '#404' }] },
+        { label: 'Em breve', href: '#em-breve' }] },
       { label: 'Sobre', href: '#sobre' },
       { label: 'Contato', href: '#contato' }
     ],
@@ -70,14 +70,14 @@
       { quote: 'Todo mundo amou os drinks; os bartenders sacaram rápido os gostos de cada um. Eu e minha namorada, quando íamos nos aproximar da bancada, eles nos viam nos aproximando e já iam preparando o drink que mais gostamos, super rápidos e simpáticos. Com toda certeza a próxima festa que fizer, vou chamar vocês de novo! E o drink que criaram a pedido meu... Acredito que foi um dos mais pedidos da noite!', author: 'Guilherme', role: 'Formatura' },
       { quote: 'Tudo incrível como sempre. Atendimento impecável e bartenders atenciosos.', author: 'Sicredi', role: 'Evento corporativo' }
     ],
-    team: [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) {
-      return { image: P + 'team/team-0' + n + '.jpg', name: 'Nome Sobrenome', role: n > 6 ? 'Bartender' : 'Equipe Rocket' }; // [PH]
-    }),
     gallery: ['champagne-tower', 'copper-mugs-foam', 'aperol-station', 'guest-green-dress', 'whiskey-sour', 'bar-cloche', 'gin-splash', 'wedding-tower-wide', 'grapefruit-signature'].map(function (k) { return P + k + '.jpg'; }),
+    // Pacotes vêm do sistema de orçamentos (rocket-config.json, editado pelo admin).
+    // Esta lista é só a reserva, caso o arquivo não carregue.
+    plansUrl: ['/rocket-config.json', 'https://rocketdrinks.com.br/rocket-config.json'],
     plans: [
-      { name: 'Essencial', price: 'Sob consulta', features: ['4 drinks clássicos', 'Bartenders uniformizados', 'Copos, gelo e insumos', 'Montagem e desmontagem'] },
-      { name: 'Signature', price: 'Sob consulta', featured: true, features: ['Tudo do Essencial', 'Carta autoral com 8 drinks', 'Estação de Aperol', 'Drinks sem álcool'] },
-      { name: 'Experience', price: 'Sob consulta', features: ['Tudo do Signature', 'Torre de champagne', 'Gin bar com botânicos', 'Carta personalizada'] }
+      { name: 'Plano Caipirinhas', description: 'Uma opção prática e acessível.', price: 'Sob consulta', features: ['Até 6 sabores de caipirinhas', '05h de serviço', 'Equipe por faixa de convidados', 'Copos de vidro, utensílios e insumos de bar', 'Vodka, Saquê e Cachaça'] },
+      { name: 'Plano Rocket', description: 'Completo, variado e equilibrado.', price: 'Sob consulta', featured: true, features: ['6 opções de drinks + 2 caipirinhas', '05h de serviço', 'Equipe por faixa de convidados', 'Copos de vidro, utensílios e insumos de bar', 'Destilados nacionais'] },
+      { name: 'Plano Gold', description: 'Exclusividade premium para impressionar seus convidados.', price: 'Sob consulta', features: ['6 opções de drinks + 2 caipirinhas', '05h de serviço', 'Equipe por faixa de convidados', 'Copos de vidro, utensílios e insumos de bar', 'Destilados importados'] }
     ],
     faq: [
       { q: 'Vocês levam toda a estrutura do bar?', a: 'Sim. Levamos balcão, utensílios, copos, gelo, insumos e a equipe de bartenders. Você só precisa reservar o espaço.' },

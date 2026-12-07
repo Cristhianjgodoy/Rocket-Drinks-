@@ -2,10 +2,9 @@
 const { useState: useStateA, useEffect: useEffectA } = React;
 
 const ROUTES = {
-  home: () => window.HomePage, sobre: () => window.SobrePage, equipe: () => window.EquipePage,
+  home: () => window.HomePage, sobre: () => window.SobrePage,
   galeria: () => window.GaleriaPage, pacotes: () => window.PacotesPage, faq: () => window.FaqPage,
-  contato: () => window.ContatoPage, 'em-breve': () => window.EmBrevePage,
-  '404': () => window.NotFoundPage
+  contato: () => window.ContatoPage, 'em-breve': () => window.EmBrevePage
 };
 
 function currentRoute() {
@@ -52,7 +51,7 @@ function App() {
     return { ...l, active: l.href === '#' + route || childActive };
   });
   const Page = ROUTES[route]();
-  const full = route === 'em-breve' || route === '404';
+  const full = route === 'em-breve';
 
   return (
     <>
