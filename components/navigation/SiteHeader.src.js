@@ -9,10 +9,21 @@ function SiteHeader({ logoSrc, logoAlt = 'Rocket Drinks', links = [], ctaLabel =
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, [sticky, threshold]);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    const onResize = () => { if (window.innerWidth > 900) setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    document.documentElement.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); document.documentElement.style.overflow = ''; };
+  }, [open]);
   const isSticky = sticky !== undefined ? sticky : scrolled;
-  const go = (e, href) => { if (onNavigate) { e.preventDefault(); onNavigate(href); } };
+  const go = (e, href) => { setOpen(false); if (onNavigate) { e.preventDefault(); onNavigate(href); } };
+  const flat = links.flatMap((l) => l.children ? l.children : [l]);
   return (
-    <header className={'rd-header' + (isSticky ? ' is-sticky' : '') + (className ? ' ' + className : '')} style={{ position }}>
+    <header className={'rd-header' + (isSticky ? ' is-sticky' : '') + (open ? ' is-open' : '') + (className ? ' ' + className : '')} style={{ position }}>
       <div className="rd-header__in">
         <a href={links[0] ? links[0].href : '#'} className="rd-header__logo" onClick={(e) => go(e, links[0] ? links[0].href : '#')}>
           {logoSrc ? <img src={logoSrc} alt={logoAlt} /> : <span className="rd-script" style={{ fontSize: 36 }}>{logoAlt}</span>}
@@ -30,9 +41,17 @@ function SiteHeader({ logoSrc, logoAlt = 'Rocket Drinks', links = [], ctaLabel =
           ))}
         </nav>
         <div className="rd-header__cta">
-          <Button variant={isSticky ? 'solid' : 'outline'} href={ctaHref}>{ctaLabel}</Button>
+          <Button variant={isSticky && !open ? 'solid' : 'outline'} href={ctaHref}>{ctaLabel}</Button>
+          <button type="button" className={'rd-burger' + (open ? ' is-open' : '')} aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
+            <span /><span /><span />
+          </button>
         </div>
       </div>
+      <nav className={'rd-mnav' + (open ? ' is-open' : '')} aria-hidden={!open}>
+        {flat.map((l, i) => (
+          <a key={l.label} className={'rd-mnav__link' + (l.active || (typeof location !== 'undefined' && location.hash === l.href) ? ' is-active' : '')} href={l.href} tabIndex={open ? 0 : -1} style={{ transitionDelay: open ? (80 + i * 45) + 'ms' : '0ms' }} onClick={(e) => go(e, l.href)}>{l.label}</a>
+        ))}
+      </nav>
     </header>
   );
 }
