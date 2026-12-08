@@ -20,7 +20,13 @@ function SiteHeader({ logoSrc, logoAlt = 'Rocket Drinks', links = [], ctaLabel =
     return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); document.documentElement.style.overflow = ''; };
   }, [open]);
   const isSticky = sticky !== undefined ? sticky : scrolled;
-  const go = (e, href) => { setOpen(false); if (onNavigate) { e.preventDefault(); onNavigate(href); } };
+  // fecha o submenu "Páginas" depois do clique (senão ele fica aberto pelo foco/mouse parado em cima)
+  const [dropClosed, setDropClosed] = useState(false);
+  const go = (e, href) => {
+    setOpen(false); setDropClosed(true);
+    if (e.currentTarget && e.currentTarget.blur) e.currentTarget.blur();
+    if (onNavigate) { e.preventDefault(); onNavigate(href); }
+  };
   const flat = links.flatMap((l) => l.children ? l.children : [l]);
   return (
     <header className={'rd-header' + (isSticky ? ' is-sticky' : '') + (open ? ' is-open' : '') + (className ? ' ' + className : '')} style={{ position }}>
@@ -30,7 +36,7 @@ function SiteHeader({ logoSrc, logoAlt = 'Rocket Drinks', links = [], ctaLabel =
         </a>
         <nav className="rd-header__nav">
           {links.map((l) => l.children ? (
-            <div className="rd-dropdown" key={l.label}>
+            <div className={'rd-dropdown' + (dropClosed ? ' is-closed' : '')} key={l.label} onMouseLeave={() => setDropClosed(false)}>
               <button type="button" className={'rd-link' + (l.active ? ' is-active' : '')}>{l.label}<span className="rd-chev" /></button>
               <div className="rd-dropdown__menu">
                 {l.children.map((c) => <a key={c.label} className="rd-link" href={c.href} onClick={(e) => go(e, c.href)}>{c.label}</a>)}

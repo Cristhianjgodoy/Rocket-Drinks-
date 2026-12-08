@@ -47,6 +47,7 @@
 .rd-dropdown{position:relative}
 .rd-dropdown__menu{position:absolute;top:calc(100% + 18px);left:50%;min-width:200px;background:var(--bg-dark);padding:14px 0;opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
 .rd-dropdown:hover .rd-dropdown__menu,.rd-dropdown:focus-within .rd-dropdown__menu{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.rd-dropdown.is-closed .rd-dropdown__menu{opacity:0;pointer-events:none;transform:translate(-50%,10px)}
 .rd-dropdown__menu .rd-link{display:block;padding:10px 24px;font-size:13px}
 .rd-dropdown__menu .rd-link::after{left:24px;right:24px;bottom:6px}
 .rd-chev{display:inline-block;width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-3px) rotate(45deg);margin-left:6px}
