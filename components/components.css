@@ -175,4 +175,7 @@
   .rd-footer__grid{grid-template-columns:1fr}
   .rd-footer__col,.rd-footer__col--mid,.rd-footer__col--end{text-align:center;align-items:center;border:0;padding:16px 0}
   .rd-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .rd-countdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:340px}
+  .rd-countdown__cell{min-width:0;padding:18px 8px}
+  .rd-countdown__num{font-size:44px}
 }

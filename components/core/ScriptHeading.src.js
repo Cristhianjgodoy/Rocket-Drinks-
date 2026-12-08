@@ -1,5 +1,5 @@
 
-const SIZES = { hero: 'var(--fs-hero)', xl: '90px', lg: '64px', md: 'var(--fs-h2)' };
+const SIZES = { hero: 'var(--fs-hero)', xl: 'min(90px, 16vw)', lg: '64px', md: 'var(--fs-h2)' };
 
 function Letters({ text, start, animate }) {
   if (!animate) return text;
