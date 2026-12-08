@@ -28,7 +28,7 @@ function GaleriaPage({ go }) {
   return (
     <Inner title="Galeria" image={window.RD.P + 'champagne-tower.jpg'} go={go}>
       <section className="rd-section"><div className="rd-container">
-        <GalleryGrid images={window.RD.gallery.map((src) => ({ src }))} />
+        <GalleryGrid images={window.RD.gallery} />
       </div></section>
     </Inner>
   );

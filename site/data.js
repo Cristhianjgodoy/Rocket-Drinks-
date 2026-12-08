@@ -70,7 +70,11 @@
       { quote: 'Todo mundo amou os drinks; os bartenders sacaram rápido os gostos de cada um. Eu e minha namorada, quando íamos nos aproximar da bancada, eles nos viam nos aproximando e já iam preparando o drink que mais gostamos, super rápidos e simpáticos. Com toda certeza a próxima festa que fizer, vou chamar vocês de novo! E o drink que criaram a pedido meu... Acredito que foi um dos mais pedidos da noite!', author: 'Guilherme', role: 'Formatura' },
       { quote: 'Tudo incrível como sempre. Atendimento impecável e bartenders atenciosos.', author: 'Sicredi', role: 'Evento corporativo' }
     ],
-    gallery: ['champagne-tower', 'copper-mugs-foam', 'aperol-station', 'guest-green-dress', 'whiskey-sour', 'bar-cloche', 'gin-splash', 'wedding-tower-wide', 'grapefruit-signature'].map(function (k) { return P + k + '.jpg'; }),
+    // Galeria: 37 fotos (pasta assets/photos/galeria). NN-p.jpg = versão leve da grade; NN.jpg = foto inteira ao ampliar.
+    gallery: Array.from({ length: 37 }, function (_, i) {
+      var n = String(i + 1).padStart(2, '0');
+      return { src: P + 'galeria/' + n + '-p.jpg', full: P + 'galeria/' + n + '.jpg', alt: 'Rocket Drinks em evento, foto ' + (i + 1) };
+    }),
     // Pacotes vêm do sistema de orçamentos (rocket-config.json, editado pelo admin).
     // Esta lista é só a reserva, caso o arquivo não carregue.
     plansUrl: ['/rocket-config.json', 'https://rocketdrinks.com.br/rocket-config.json'],
