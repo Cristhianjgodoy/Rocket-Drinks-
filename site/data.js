@@ -84,10 +84,10 @@
       { name: 'Plano Gold', description: 'Exclusividade premium para impressionar seus convidados.', price: 'Sob consulta', features: ['6 opções de drinks + 2 caipirinhas', '05h de serviço', 'Equipe por faixa de convidados', 'Copos de vidro, utensílios e insumos de bar', 'Destilados importados'] }
     ],
     faq: [
-      { q: 'Vocês levam toda a estrutura do bar?', a: 'Sim. Levamos balcão, utensílios, copos, gelo, insumos e a equipe de bartenders. Você só precisa reservar o espaço.' },
+      { q: 'Vocês levam toda a estrutura do bar?', a: 'Sim. Levamos balcão, utensílios, copos, insumos e a equipe de bartenders. O gelo não está incluso e fica por conta do contratante.' },
       { q: 'Com quanto tempo devo pedir o orçamento?', a: 'Quanto antes, melhor. Datas de alta temporada costumam fechar com meses de antecedência.' },
-      { q: 'Dá para montar uma carta personalizada?', a: 'Dá. A carta é montada com você, de acordo com o estilo do evento e o gosto dos convidados.' },
-      { q: 'Vocês têm opções sem álcool?', a: 'Temos drinks sem álcool em todos os pacotes, feitos com o mesmo cuidado da carta principal.' },
+      { q: 'Dá para montar uma carta personalizada?', a: 'Sim, a carta é montada de acordo com seus gostos e preferências. A ideia é deixar o bar a cara do seu evento.' },
+      { q: 'Vocês têm opções sem álcool?', a: 'Temos drinks sem álcool em todos os pacotes, dessa forma proporcionamos um atendimento personalizado para todos os convidados.' },
       { q: 'Atendem eventos corporativos?', a: 'Atendemos casamentos, aniversários, formaturas, happy hours e confraternizações de empresa.' }
     ],
     footer: { // [PH] dados de contato reais
