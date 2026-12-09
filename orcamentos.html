@@ -924,27 +924,60 @@ select option{background:#111;}
 .proximo-box{background:var(--card);border:1px solid var(--border-gold);border-radius:var(--radius);padding:20px 22px;text-align:center;margin-bottom:18px;}
 .proximo-txt{font-size:14px;line-height:1.7;color:var(--text-mid);}
 
+/* ===================== TABLET E COMPUTADOR (a partir de 700px) =====================
+   O celular continua igual. Aqui as telas se ajustam à altura disponível:
+   o botão vem logo depois do conteúdo e só gruda no rodapé quando a tela é longa. */
+@media (min-width:700px){
+  #app{max-width:640px;}
+  .step{overflow:visible;padding-bottom:12px;justify-content:center;}
+  .espaco-barra{display:none;}
+  .bottom-bar{position:sticky;bottom:0;left:auto;transform:none;width:auto;max-width:none;margin-top:6px;padding:16px 0 22px;background:linear-gradient(to top,#000 75%,rgba(0,0,0,0));}
+  #step-1 .bottom-bar,#step-5 .bottom-bar,#step-7 .bottom-bar{padding-left:24px;padding-right:24px;}
+  .bar-slide img{height:clamp(160px,30vh,340px);}
+  .sonho-text{min-height:clamp(130px,26vh,260px);}
+  .closing-photo{height:clamp(130px,24vh,300px);min-height:0;}
+  #drinks-all{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  #drinks-all .drink-item{margin-bottom:0;padding:12px;gap:12px;}
+  #drinks-all .drink-thumb,#drinks-all .drink-thumb-placeholder{width:52px;height:52px;}
+  .s6-campos{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start;}
+  .s6-campos .ib-cidade{grid-column:1;grid-row:1/3;margin-bottom:0;}
+  .s6-campos .ib-data{display:contents;}
+  .s6-campos .ib-data>label{grid-column:2;grid-row:1;}
+  .s6-campos .ib-data>input{grid-column:2;grid-row:2;}
+  .s6-campos .ib-data>.field-error-msg{grid-column:2;grid-row:3;}
+  .s6-campos .ib-data>div:not(.field-error-msg){grid-column:1/-1;grid-row:4;margin-bottom:20px;}
+  .s6-campos .ib-end{grid-column:1/-1;grid-row:5;}
+  .s6-campos .ib-hora{grid-column:1/-1;grid-row:6;}
+  #ev-endereco{min-height:56px;height:56px;}
+  .time-grid{grid-template-columns:repeat(9,1fr);gap:6px;}
+  .time-btn{padding:9px 2px;}
+  .summary-list{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;}
+  #sum-row-sonho,#sum-row-adicionais{grid-column:1/-1;}
+  .termos-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .termos-grid .term-item{margin-bottom:0;}
+  .fim-corpo{display:flex;flex-direction:column;}
+  .fim-resumo{order:2;}
+  .fim-msg{order:3;}
+  .fim-novo{order:4;}
+}
+
 /* ===================== COMPUTADOR (a partir de 1024px) ===================== */
 .dk-side{display:none;}
 @media (min-width:1024px){
-  :root{--side:clamp(420px,42vw,660px);--col:640px;}
+  :root{--side:clamp(420px,42vw,660px);--col:720px;}
   body{padding-left:var(--side);background:#000;}
   #app{max-width:var(--col);box-shadow:none;padding-top:28px;}
   .dots{display:none;}
-  .step{padding:24px 24px 150px;}
-  .bottom-bar{left:calc(var(--side) + (100vw - var(--side)) / 2);max-width:var(--col);padding:18px 24px 32px;}
+  .step{padding-top:24px;}
   .title-big{font-size:34px;}
   .subtitle{font-size:15px;}
   .occasion-grid{grid-template-columns:repeat(3,1fr);}
-  .time-grid{grid-template-columns:repeat(6,1fr);}
-  .bar-slide img{height:360px;}
   #step-5 .bar-carousel,#step-7 .bar-carousel{width:auto;margin-left:24px;margin-right:24px;border-radius:16px;}
   #step-1{background-image:none!important;justify-content:center;}
   #step-1::before{display:none;}
-  #step-1 .hero-bg{height:250px;margin:0;}
+  #step-1 .hero-bg{height:clamp(205px,28vh,250px);margin:0;}
   #step-1 .hero-logo{transform:translate(-50%,-50%);}
-  #step-1 .bottom-bar{left:50%;}
-  .sonho-text{min-height:240px;}
+  #step-1 .hero-bg + div{flex:0 0 auto!important;margin-top:0!important;}
 
   .dk-side{display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:44px clamp(36px,4vw,64px);background:#000 url('/assets/photos/galeria/14.jpg') center 30%/cover no-repeat;z-index:50;overflow-y:auto;}
   .dk-side::before{content:'';position:fixed;left:0;top:0;bottom:0;width:var(--side);background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.94) 100%);pointer-events:none;}
@@ -967,6 +1000,13 @@ select option{background:#111;}
   .dk-step.active i{background:var(--gold);border-color:var(--gold);color:#000;}
   .dk-foot{font-size:12.5px;color:var(--text-muted);display:flex;align-items:center;gap:8px;}
   .dk-foot b{color:var(--text-mid);font-weight:600;}
+}
+
+/* Telas baixas (notebooks): menos espaço em cima para tudo caber sem rolar */
+@media (min-width:700px) and (max-height:820px){
+  #app{padding-top:4px;}
+  .step{padding-top:14px;padding-bottom:0;}
+  .sonho-text{min-height:clamp(120px,22vh,200px);}
 }
 
 </style>
@@ -1076,7 +1116,7 @@ select option{background:#111;}
       </div>
     </div>
 
-    <div style="height:80px;"></div>
+    <div class="espaco-barra" style="height:80px;"></div>
     <div class="bottom-bar">
       <button class="btn-main" id="btn-step2-continue" disabled style="opacity:.4;" onclick="goTo(3)">Continuar &nbsp;›</button>
     </div>
@@ -1171,7 +1211,7 @@ select option{background:#111;}
       </div>
     </div>
 
-    <div style="height:80px;"></div>
+    <div class="espaco-barra" style="height:80px;"></div>
   </div>
 
   <!-- =================== STEP 4: CURADORIA DE DRINKS =================== -->
@@ -1216,7 +1256,7 @@ select option{background:#111;}
       <div id="drinks-all"></div>
     </div>
 
-    <div style="height:80px;"></div>
+    <div class="espaco-barra" style="height:80px;"></div>
     <div class="bottom-bar">
       <button class="btn-main" onclick="goTo(5)">Continuar &nbsp;›</button>
     </div>
@@ -1295,7 +1335,7 @@ select option{background:#111;}
     </div>
 
     <div id="bar-error-anchor"></div>
-    <div style="height:80px;"></div>
+    <div class="espaco-barra" style="height:80px;"></div>
     <div class="bottom-bar">
       <button class="btn-main" onclick="goTo(6)">Continuar &nbsp;›</button>
     </div>
@@ -1307,8 +1347,9 @@ select option{background:#111;}
     <span class="label-small">Coordenadas da Celebração</span>
     <div class="title-big">Onde acontece a <span>magia</span>, <span id="s6-name">você</span>?</div>
     <div style="height:8px;"></div>
+    <div class="s6-campos">
 
-    <div class="input-block">
+    <div class="input-block ib-cidade">
       <label class="input-label"><span class="icon">📍</span> Cidade <span class="req-star">*</span></label>
       <div class="city-search-wrap" style="position:relative;">
         <input type="text" id="ev-cidade"
@@ -1323,12 +1364,12 @@ select option{background:#111;}
       </div>
     </div>
 
-    <div class="input-block">
+    <div class="input-block ib-end">
       <label class="input-label"><span class="icon">📋</span> Endereço Completo <span class="req-star">*</span></label>
       <textarea id="ev-endereco" placeholder="Rua, número, bairro e referências do local..." oninput="clearFieldError('ev-endereco')"></textarea>
     </div>
 
-    <div class="input-block">
+    <div class="input-block ib-data">
       <label class="input-label"><span class="icon">📅</span> Data do Evento <span class="req-star">*</span></label>
       <input type="date" id="ev-data" onchange="updateDate(); clearFieldError('ev-data')"/>
       <div style="margin-top:8px;padding:10px 14px;background:rgba(212,175,55,0.12);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;font-size:12.5px;color:#c9b46a;line-height:1.5;">
@@ -1336,15 +1377,16 @@ select option{background:#111;}
       </div>
     </div>
 
-    <div class="input-block">
+    <div class="input-block ib-hora">
       <label class="input-label"><span class="icon">⏰</span> Horário de Início <span class="req-star">*</span></label>
       <div class="time-grid" id="time-grid">
         <!-- Gerado via JS -->
       </div>
       <div id="horario-error-anchor"></div>
     </div>
+    </div>
 
-    <div style="height:80px;"></div>
+    <div class="espaco-barra" style="height:80px;"></div>
     <div class="bottom-bar">
       <button class="btn-main" onclick="goTo(7)">Continuar &nbsp;›</button>
     </div>
@@ -1388,7 +1430,7 @@ select option{background:#111;}
       </div>
     </div>
 
-    <div style="height:80px;"></div>
+    <div class="espaco-barra" style="height:80px;"></div>
     <div class="bottom-bar">
       <button class="btn-main" onclick="goTo(8)">Continuar &nbsp;›</button>
     </div>
@@ -1418,7 +1460,7 @@ select option{background:#111;}
       <button type="button" class="sonho-chip" onclick="addIdeia('Uma surpresa para os convidados: ')">Uma surpresa para os convidados</button>
     </div>
 
-    <div style="height:80px;"></div>
+    <div class="espaco-barra" style="height:80px;"></div>
     <div class="bottom-bar">
       <button class="btn-main" onclick="goTo(9)">Continuar &nbsp;›</button>
     </div>
@@ -1461,6 +1503,7 @@ select option{background:#111;}
 
     <!-- TERMOS -->
     <div class="terms-title">Termos e Condições de Reserva</div>
+    <div class="termos-grid">
 
     <div class="term-item">
       <div class="term-item-title">Reserva de Data</div>
@@ -1491,12 +1534,14 @@ select option{background:#111;}
       <div class="term-item-desc">A Rocket Drinks utiliza materiais de qualidade para garantir a melhor experiência. Em caso de danos a copos, utensílios ou equipamentos causados durante o evento, os itens avariados serão <strong style="color:var(--gold)">cobrados posteriormente</strong>, mediante apresentação dos valores de reposição.</div>
     </div>
 
+    </div>
+
     <div class="agree-row" onclick="toggleAgree()">
       <div class="agree-check" id="agree-check"></div>
       <div class="agree-text">Li e concordo integralmente com os Termos e Condições da Rocket Drinks</div>
     </div>
 
-    <div style="height:80px;"></div>
+    <div class="espaco-barra" style="height:80px;"></div>
     <div class="bottom-bar">
       <button class="btn-main" id="btn-finalizar" onclick="goTo(10)" style="opacity:0.4;pointer-events:none;">
         Confirmar solicitação &nbsp;›
@@ -1510,7 +1555,7 @@ select option{background:#111;}
       <div class="closing-hero-logo"><img id="closing-hero-logo-img" alt="Rocket Drinks"></div>
     </div>
 
-    <div style="padding:24px 24px 0;margin-top:0;position:relative;z-index:2;">
+    <div class="fim-corpo" style="padding:24px 24px 0;margin-top:0;position:relative;z-index:2;">
 
 
       <!-- Status -->
@@ -1528,7 +1573,7 @@ select option{background:#111;}
       </div>
 
       <!-- Summary card -->
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:18px;">
+      <div class="fim-resumo" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:18px;">
         <div style="padding:11px 16px;background:rgba(201,168,76,0.08);border-bottom:1px solid var(--border);">
           <span style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);">📋 Resumo do Pedido</span>
         </div>
@@ -1556,13 +1601,13 @@ select option{background:#111;}
       </div>
 
       <!-- Closing message -->
-      <div style="background:var(--card);border:1px solid var(--border-gold);border-radius:var(--radius);padding:20px;margin-bottom:16px;">
+      <div class="fim-msg" style="background:var(--card);border:1px solid var(--border-gold);border-radius:var(--radius);padding:20px;margin-bottom:16px;">
         <div style="font-size:13px;line-height:1.85;color:var(--text-mid);">
           Para nós aqui da Rocket, será um prazer fazer parte desse momento tão especial.<br>Acreditamos que cada celebração merece ser única, e os drinks são uma forma de transformar o ambiente, criar experiências e tornar tudo ainda mais inesquecível.<br>Cuidamos de tudo para que você apenas brinde e aproveite seu evento.<br>Esperamos poder celebrar esse evento junto com você, <strong id="closing-name" style="color:var(--gold);">você</strong>.
         </div>
       </div>
 
-      <button class="btn-outline" onclick="reiniciar()" style="width:100%;text-align:center;padding:14px;border-radius:var(--radius);">
+      <button class="btn-outline fim-novo" onclick="reiniciar()" style="width:100%;text-align:center;padding:14px;border-radius:var(--radius);">
         ↩ Novo Orçamento
       </button>
     </div>
